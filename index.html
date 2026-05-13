@@ -1,29 +1,36 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <meta charset = "UTF-8">
-        <title>113403510 css</title>
-        <style>
-            .one{
-                border : 8px double tomato;
-                background-color : Lightblue;
-            }
-            .two{
-                border : 3px solid blue;
-                border-radius : 5px;
-                background-color : yellow;
-            }
-            .three{
-                border : 8px dotted gray;
-                background-color : green;
-            }
-        </style>
+        <meta charset="UTF-8">
+        <title>Ashley</title>
     </head>
     <body>
-        <h1>
-            <p class = "one">Hello world</p.one><br>
-            <p class = "two">Hello World</p.two><br>
-            <p class = "three">Hello World</p.three>
-        </h1>
+        <h3>Before delete :</h3>
+        <p id="infoBefore"></p>
+
+        <h3>After delete :</h3>
+        <p id="infoAfter"></p>
+        <script>
+            const Person = {
+                firstName : "Tony",
+                lastName : "Lee",
+                age : 50,
+                eyeColor : "blue"
+            };
+
+            let before ="";
+            for(let x in Person){
+                before += x + ":" + Person[x] + "<br>";
+            }
+            document.getElementById("infoBefore").innerHTML = before;
+
+            delete Person.age;
+
+            let after ="";
+            for(let x in Person){
+                after += x + ":" + Person[x] + "<br>";
+            }
+            document.getElementById("infoAfter").innerHTML = after;
+        </script>
     </body>
 </html>
